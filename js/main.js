@@ -32,7 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-selected", "true");
 
       galleryItems.forEach((item) => {
-        const match = filter === "all" || item.dataset.category === filter;
+        const categories = (item.dataset.category || "").split(/\s+/);
+        const match = filter === "all" || categories.includes(filter);
         item.classList.toggle("is-hidden", !match);
       });
     });
