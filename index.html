@@ -13,8 +13,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var forceIntro = params.get("intro") === "1";
+      var seen = localStorage.getItem("cristal_club_intro_v1") === "1";
+      if (forceIntro || !seen) {
+        document.documentElement.classList.add("intro-active");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <div class="page-shell" id="page-shell">
   <!-- Header / Navbar -->
   <header class="site-header" id="top">
     <div class="container nav-inner">
@@ -473,6 +484,41 @@
   <a href="https://wa.me/5493518556064?text=Hola%20Cristal%20Club%2C%20quisiera%20pedir%20un%20presupuesto." target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Escribir por WhatsApp a Cristal Club">
     <span>WhatsApp</span>
   </a>
+  </div><!-- /.page-shell -->
+
+  <!-- First-visit Glass Foam, Squeegee & Shine Intro -->
+  <div class="crystal-intro" id="crystal-intro" aria-hidden="true">
+    <div class="intro-foam-layer" id="intro-foam-layer">
+      <div class="intro-suds"></div>
+      <div class="intro-bubbles" id="intro-bubbles"></div>
+    </div>
+
+    <div class="intro-squeegee" id="intro-squeegee">
+      <div class="squeegee-handle"></div>
+      <div class="squeegee-bar"></div>
+      <div class="squeegee-blade"></div>
+    </div>
+
+    <div class="intro-shine" id="intro-shine"></div>
+
+    <div class="intro-sparkles" id="intro-sparkles">
+      <span class="sparkle sp-1"></span>
+      <span class="sparkle sp-2"></span>
+      <span class="sparkle sp-3"></span>
+      <span class="sparkle sp-4"></span>
+      <span class="sparkle sp-5"></span>
+    </div>
+
+    <div class="intro-badge" id="intro-badge">
+      <img src="assets/img/logo-cristal-club.jpg" alt="" width="56" height="56" />
+      <div>
+        <strong>CRISTAL CLUB</strong>
+        <span>Limpiando tus cristales...</span>
+      </div>
+    </div>
+
+    <button type="button" class="intro-skip" id="intro-skip">Saltar intro</button>
+  </div>
 
   <script src="js/main.js"></script>
 </body>

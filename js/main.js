@@ -1,4 +1,70 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // First-visit glass foam, squeegee wipe, crystal shine & unblur reveal
+  const rootEl = document.documentElement;
+  const introEl = document.getElementById("crystal-intro");
+  const bubblesContainer = document.getElementById("intro-bubbles");
+  const skipBtn = document.getElementById("intro-skip");
+
+  if (rootEl.classList.contains("intro-active") && introEl) {
+    if (bubblesContainer) {
+      const bubbleSpecs = [
+        [6, 12, 34], [14, 24, 22], [22, 8, 46], [31, 18, 28], [42, 10, 38],
+        [52, 22, 26], [63, 9, 44], [74, 20, 32], [85, 11, 40], [92, 25, 24],
+        [9, 42, 42], [19, 54, 26], [28, 38, 36], [39, 50, 20], [49, 40, 48],
+        [60, 56, 30], [71, 44, 38], [81, 52, 24], [90, 41, 42], [12, 72, 36],
+        [24, 82, 48], [35, 68, 28], [46, 78, 38], [58, 70, 22], [68, 84, 44],
+        [79, 74, 32], [89, 82, 38], [16, 91, 24], [44, 92, 30], [73, 93, 26]
+      ];
+      const frag = document.createDocumentFragment();
+      bubbleSpecs.forEach(([left, top, size], idx) => {
+        const b = document.createElement("span");
+        b.className = "soap-bubble";
+        b.style.left = `${left}%`;
+        b.style.top = `${top}%`;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.setProperty("--dur", `${2.2 + (idx % 5) * 0.45}s`);
+        b.style.animationDelay = `${(idx % 6) * -0.35}s`;
+        frag.appendChild(b);
+      });
+      bubblesContainer.appendChild(frag);
+    }
+
+    let finished = false;
+    const timers = [];
+    const finishIntro = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach((id) => clearTimeout(id));
+      try {
+        localStorage.setItem("cristal_club_intro_v1", "1");
+      } catch (e) {}
+
+      rootEl.classList.add("intro-revealing");
+      const cleanupTimer = setTimeout(() => {
+        rootEl.classList.remove("intro-active", "intro-wiping", "intro-shining", "intro-revealing");
+      }, 900);
+      timers.push(cleanupTimer);
+    };
+
+    timers.push(setTimeout(() => rootEl.classList.add("intro-wiping"), 380));
+    timers.push(setTimeout(() => rootEl.classList.add("intro-shining"), 1550));
+    timers.push(setTimeout(finishIntro, 2250));
+
+    if (skipBtn) {
+      skipBtn.addEventListener("click", finishIntro);
+    }
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape" && rootEl.classList.contains("intro-active")) {
+          finishIntro();
+        }
+      },
+      { once: true }
+    );
+  }
+
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
 
