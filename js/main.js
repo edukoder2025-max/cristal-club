@@ -168,7 +168,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `Hola! Te escribo desde la web de *Cristal Club*.`,
         `*Nombre / Empresa:* ${name}`,
         `*Servicio:* ${service}`,
-        `*Modalidad:* ${plan}`,
+        `*Etapa / Modalidad:* ${plan}`,
         `*Zona:* ${zone}`,
       ];
       if (notes) {
